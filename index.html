@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SAP EWM Study App - Master warehouse management concepts with interactive modules, flashcards, and quizzes">
+    <title>SAP EWM Study App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">📚</span>
+                    SAP EWM Study
+                </h1>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Home View -->
+            <section id="homeView" class="view active">
+                <div class="hero">
+                    <h2 class="hero-title">Master SAP EWM</h2>
+                    <p class="hero-subtitle">Learn warehouse management from foundations to advanced concepts</p>
+                    <div class="progress-overview">
+                        <div class="progress-card">
+                            <div class="progress-label">Overall Progress</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="overallProgress" style="width: 0%"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">0% Complete</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Cards -->
+                <div class="nav-grid">
+                    <div class="nav-card" onclick="showView('modulesView')">
+                        <div class="nav-card-icon">📖</div>
+                        <h3 class="nav-card-title">Study Modules</h3>
+                        <p class="nav-card-desc">4 comprehensive modules from beginner to advanced</p>
+                    </div>
+                    <div class="nav-card" onclick="showView('flashcardsView')">
+                        <div class="nav-card-icon">🎴</div>
+                        <h3 class="nav-card-title">Flashcards</h3>
+                        <p class="nav-card-desc">Quick review with interactive flashcards</p>
+                    </div>
+                    <div class="nav-card" onclick="showView('quizView')">
+                        <div class="nav-card-icon">✅</div>
+                        <h3 class="nav-card-title">Practice Quiz</h3>
+                        <p class="nav-card-desc">Test your knowledge with practice questions</p>
+                    </div>
+                    <div class="nav-card" onclick="showView('analogyView')">
+                        <div class="nav-card-icon">✈️</div>
+                        <h3 class="nav-card-title">Airport Analogy</h3>
+                        <p class="nav-card-desc">Visualize EWM concepts through real-world examples</p>
+                    </div>
+                    <div class="nav-card" onclick="showView('progressView')">
+                        <div class="nav-card-icon">📊</div>
+                        <h3 class="nav-card-title">Progress</h3>
+                        <p class="nav-card-desc">Track your learning journey</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modules View -->
+            <section id="modulesView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('homeView')">← Back</button>
+                    <h2 class="view-title">Study Modules</h2>
+                </div>
+                <div class="modules-list" id="modulesList"></div>
+            </section>
+
+            <!-- Module Detail View -->
+            <section id="moduleDetailView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('modulesView')">← Back to Modules</button>
+                </div>
+                <div id="moduleDetailContent"></div>
+            </section>
+
+            <!-- Flashcards View -->
+            <section id="flashcardsView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('homeView')">← Back</button>
+                    <h2 class="view-title">Flashcards</h2>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard-progress">
+                        <span id="flashcardCounter">1 / 6</span>
+                    </div>
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="flashcard-label">Question</div>
+                                <div class="flashcard-text" id="flashcardQuestion"></div>
+                                <div class="flashcard-hint">Tap to reveal answer</div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="flashcard-label">Answer</div>
+                                <div class="flashcard-text" id="flashcardAnswer"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="btn btn-secondary" onclick="previousFlashcard()">← Previous</button>
+                        <button class="btn btn-primary" onclick="nextFlashcard()">Next →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz View -->
+            <section id="quizView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('homeView')">← Back</button>
+                    <h2 class="view-title">Practice Quiz</h2>
+                </div>
+                <div id="quizContent"></div>
+            </section>
+
+            <!-- Analogy View -->
+            <section id="analogyView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('homeView')">← Back</button>
+                    <h2 class="view-title">Understanding SAP EWM</h2>
+                </div>
+                <div class="analogy-container">
+                    <div class="analogy-hero">
+                        <div class="analogy-icon">✈️</div>
+                        <h3 class="analogy-title">SAP EWM as a High-Tech Airport</h3>
+                        <p class="analogy-description">
+                            Think of SAP EWM as a high-tech airport. The Warehouse Structure is the airport layout
+                            (terminals, gates, and hangars).
+                            Master Data is the passenger manifest and luggage specs. The Inbound/Outbound Processes are
+                            the arrivals and departures of planes.
+                            Storage Control acts like security and baggage handling, ensuring every suitcase (Handling
+                            Unit) goes through the correct checkpoints (POSC)
+                            or follows the specific paths of the airport's conveyor belts (LOSC). Resource Management is
+                            the air traffic controller, deciding which
+                            ground crew (Resource) handles which task to keep everything moving without delay.
+                        </p>
+                    </div>
+
+                    <div class="analogy-mappings">
+                        <div class="mapping-card">
+                            <div class="mapping-icon">🏢</div>
+                            <h4 class="mapping-title">Warehouse Structure</h4>
+                            <p class="mapping-ewm">Airport Layout</p>
+                            <p class="mapping-desc">Terminals, gates, and hangars represent storage types and bins</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">📋</div>
+                            <h4 class="mapping-title">Master Data</h4>
+                            <p class="mapping-ewm">Passenger Manifest & Luggage Specs</p>
+                            <p class="mapping-desc">Product information and packaging specifications</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">📥</div>
+                            <h4 class="mapping-title">Inbound/Outbound</h4>
+                            <p class="mapping-ewm">Plane Arrivals & Departures</p>
+                            <p class="mapping-desc">Receiving goods and shipping orders</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">🎒</div>
+                            <h4 class="mapping-title">Handling Units</h4>
+                            <p class="mapping-ewm">Suitcases & Luggage</p>
+                            <p class="mapping-desc">Physical packages moving through the warehouse</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">🔍</div>
+                            <h4 class="mapping-title">POSC</h4>
+                            <p class="mapping-ewm">Security Checkpoints</p>
+                            <p class="mapping-desc">Process steps: check ID, scan bags, inspect</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">🗺️</div>
+                            <h4 class="mapping-title">LOSC</h4>
+                            <p class="mapping-ewm">Airport Conveyor Paths</p>
+                            <p class="mapping-desc">Physical routing through the facility</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">👨‍✈️</div>
+                            <h4 class="mapping-title">Resource Management</h4>
+                            <p class="mapping-ewm">Air Traffic Control</p>
+                            <p class="mapping-desc">Assigning ground crew to tasks efficiently</p>
+                        </div>
+
+                        <div class="mapping-card">
+                            <div class="mapping-icon">📱</div>
+                            <h4 class="mapping-title">RF Framework</h4>
+                            <p class="mapping-ewm">Ground Crew Tablets</p>
+                            <p class="mapping-desc">Mobile devices for real-time task confirmation</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress View -->
+            <section id="progressView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" onclick="showView('homeView')">← Back</button>
+                    <h2 class="view-title">Your Progress</h2>
+                </div>
+                <div class="progress-details" id="progressDetails"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
